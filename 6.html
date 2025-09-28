@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+<body>
+    <header>
+    <div class="site-name">قطرة أمل</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="2.html">الحالات المحتاجة</a></li>
+        <li><a href="3.html">دليل الفصائل</a></li>
+        <li><a href="4.html">سجل كمتبرع</a></li>
+         <li><a href="5.html">تواصل معنا</a></li>
+           <li><a href="6.html">تسجيل الدخول </a></li>
+      </ul>
+    </nav>
+  </header>
+
+     <div class="container">
+        <div class="header">
+             <h1>تبرع بالدم  <i class="fas fa-tint" style="color: #d32f2f;"></i></h1>
+            <p>سجل الدخول للمساعدة في إنقاذ الأرواح</p>
+                    </div>
+
+        <div class="login-form">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="كلمة المرور" required>
+                </div>
+                
+                <button type="submit">دخول <i class="fas fa-sign-in-alt"></i></button>
+            </form>
+            
+            <div class="links">
+                <a href="#">نسيت كلمة المرور؟</a>
+                <a href="#">إنشاء حساب جديد</a>
+            </div>
+        </div>
+        
+        <div class="notification" id="notification">
+            <span id="notificationText"></span>
+        </div>
+    </div>
+
+   
+<script>
+// ✅ Validation لتسجيل الدخول
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // الحصول على القيم
+    const email = document.querySelector('input[type="email"]').value;
+    const password = document.querySelector('input[type="password"]').value;
+    
+    // ✅ Validation checks
+    if (!email || !password) {
+        showNotification('جميع الحقول مطلوبة', 'error');
+        return;
+    }
+    
+
+    if (!email.includes('@') || !email.includes('.')) {
+        showNotification('البريد الإلكتروني غير صحيح', 'error');
+        return;
+    }
+    
+    if (password.length < 6) {
+        showNotification('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+        return;
+    }
+    
+    // إذا كل شيء صحيح
+    showNotification('جاري التحقق من البيانات...', 'loading');
+    
+    // محاكاة الاتصال بالخادم
+    setTimeout(function() {
+        // محاكاة response من الخادم
+        if (email === 'test@example.com' && password === '123456') {
+            showNotification('تم تسجيل الدخول بنجاح!', 'success');
+        } else {
+            showNotification('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+        }
+    }, 2000);
+});
+
+// ✅ دالة محسنة للإشعارات
+function showNotification(message, type) {
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notificationText');
+    
+    if (!notification || !notificationText) {
+        console.error('عنصر الإشعار غير موجود');
+        return;
+
+    }
+    
+    notificationText.textContent = message;
+    notification.style.display = 'block';
+    
+    // ألوان مختلفة حسب النوع
+    const colors = {
+        error: '#d32f2f',
+        loading: '#2f96b4', 
+        success: '#51a351'
+    };
+    
+    notification.style.background = colors[type] || '#2f96b4';
+    
+    // إخفاء تلقائي بعد 3 ثواني
+    setTimeout(function() {
+        notification.style.display = 'none';
+    }, 3000);
+}
+</script>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل كمتبرع</title>
+</head>
+<body>
+    
+   <header>
+    <div class="site-name">قطرة أمل</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="2.html">الحالات المحتاجة</a></li>
+        <li><a href="3.html">دليل الفصائل</a></li>
+        <li><a href="4.html">سجل كمتبرع</a></li>
+        <li><a href="5.html">تواصل معنا</a></li>
+         <li><a href="6.html">تسجيل الدخول </a></li>
+      </ul>
+    </nav>
+  </header>
+        <div class="container">
+        <div class="left-side form-side">
+            <h2>سجل كمتبرع</h2>
+            <h3 class="welcome-text">مرحباً بمن سينقذ حياة إنسان</h3>
+            
+        
+            <form>
+            
+                <label for="name">الاسم:</label>
+                <input type="text" id="name" name="name" required>
+                                <label for="age">العمر:</label>
+                <input type="number" id="age" name="age" required>
+
+                <label for="blood">فصيلة الدم:</label>
+                <select id="blood" name="blood" required>
+                    <option value="">اختر فصيلة الدم</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                     <option value="O+">O+</option>
+                     
+                    <option value="O-">O-</option>
+                </select>
+
+                <label for="gender">الجنس:</label>
+                <select id="gender" name="gender" required>
+                 <option value="">اختر الجنس</option>
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                </select>
+
+                <label for="city">المدينة:</label>
+                <input type="text" id="city" name="city" required>
+
+                <label for="phone">رقم الهاتف:</label>
+                <input type="tel" id="phone" >
+                
+
+                <label for="last-donation">تاريخ آخر تبرع (إن وجد):</label>
+                <input type="date" id="last-donation" name="last-donation">
+                
+
+                <div class="buttons">
+                    <button type="submit" class="red-btn">إرسال</button>
+                    <button type="reset" class="red-btn";>إلغاء</button>
+                </div>
+            <section>
+           
+   <div class="quran">
+
+    <h1> ومن احياها فكأنما احيا الناس جمعيا</h1>
+    <p>صدق الله العظيم</p>
+</section>  
+</div>
+   </div>
+   
+<script>
+// ✅ Ajax لتسجيل المتبرع
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // جمع بيانات النموذج
+    const formData = {
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        blood: document.getElementById('blood').value,
+        gender: document.getElementById('gender').value,
+        city: document.getElementById('city').value,
+        phone: document.getElementById('phone').value,
+        lastDonation: 
+
+document.getElementById('last-donation').value
+    };
+    
+    console.log('بيانات المتبرع:', formData);
+    
+    // محاكاة إرسال بيانات لخادم
+    setTimeout(function() {
+        // محاكاة response من الخادم
+        alert('تم تسجيل المتبرع بنجاح! شكراً لتبرعك 🩸');
+        
+        // تنظيف النموذج
+        document.querySelector('form').reset();
+    }, 1000);
+});
+
+// ✅ Ajax لتحميل المدن (مثال إضافي)
+window.addEventListener('load', function() {
+
+    // محاكاة جلب بيانات من خادم
+    const cities = ['صنعاء', 'عدن', 'تعز', 'حضرموت', 'الحديدة'];
+    
+    setTimeout(function() {
+        console.log('تم تحميل قائمة المدن:', cities);
+    }, 500);
+});
+</script>
+
+</body>
+</html>
